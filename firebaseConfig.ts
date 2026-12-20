@@ -1,5 +1,6 @@
-import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
+import { initializeApp, type FirebaseApp } from "firebase/app";
+import { getFirestore, type Firestore } from "firebase/firestore";
+import { isMock } from "./src/lib/isMock";
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -11,8 +12,9 @@ const firebaseConfig = {
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+// Mock mode: no Firebase project, "firebase/firestore" is aliased to src/mock/firestore.ts
+const app = isMock ? ({} as FirebaseApp) : initializeApp(firebaseConfig);
+const db = isMock ? ({} as Firestore) : getFirestore(app);
 
 export { app, db };
 
