@@ -1,4 +1,5 @@
 {
+  "buildCommand": "VITE_IS_MOCK=true VITE_SERVER_URL_USERS=/m/users VITE_SERVER_URL_LISTING=/m/listing VITE_SERVER_URL_CATEGORY=/m/category VITE_SERVER_URL_HELP=/m/help VITE_SERVER_URL_INQUIRY=/m/inquiry npm run build:mock",
   "rewrites": [
     { "source": "/(.*)", "destination": "/" }
   ]

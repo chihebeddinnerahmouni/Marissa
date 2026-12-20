@@ -8,9 +8,14 @@ import { Provider } from 'react-redux';
 import store from './redux/store';
 import { Toaster } from 'react-hot-toast';
 import { ToastContainer } from "react-toastify";
+import { isMock } from "./lib/isMock";
+import { installMock } from "./mock/adapter";
 
 
 
+
+// Mock mode: answer axios requests from src/mock (see .env.mock)
+if (isMock) installMock();
 
 // Initialize i18n
 i18n_init();
